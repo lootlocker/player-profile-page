@@ -30,6 +30,7 @@ Plain HTML, CSS, and JavaScript example for integrating a LootLocker player prof
 - `styles/styles.css` visual theme and layout
 - `styles/custom.css` optional local overrides loaded after `styles/styles.css` (gitignored)
 - `styles/templates/*.css` starter theme templates you can copy into `styles/custom.css`
+- `styles/assets/platforms/*.svg` platform glyphs for the platforms and game keys tables
 - `styles/logo.svg` shared logo asset
 - `scripts/pages/auth.js` shared login/signup page logic
 - `scripts/pages/profile.js` profile page logic
@@ -39,6 +40,7 @@ Plain HTML, CSS, and JavaScript example for integrating a LootLocker player prof
 - `scripts/api/client.js` LootLocker API client and endpoint wrappers
 - `scripts/api/auth.js` auth flow helpers (sign up/sign in + session creation)
 - `scripts/api/session.js` session token read/write helpers
+- `scripts/platform-icons.js` provider id to platform glyph mapping
 - `scripts/config.js` shared runtime config for all pages
 - `scripts/utils.js` shared utilities (cookies, notices, escaping, helpers)
 - `scripts/custom.js` optional local behavior overrides loaded before page scripts (gitignored)

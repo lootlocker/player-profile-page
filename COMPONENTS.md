@@ -161,6 +161,22 @@ CSS mask-based icon system. Icons are SVG masks applied via `background-color: c
 
 ---
 
+### Platform Icons
+
+**Line:** ~1781 | **Pages:** `platforms.html`, `game-keys.html`
+
+Platform glyphs for the connected accounts and game keys tables. Same mask mechanism as the UI icons — one SVG per platform in `styles/assets/platforms/`, painted with `currentColor`, so the glyph follows the light/dark theme without a second file and without re-rendering.
+
+Provider ids are mapped to glyphs in `scripts/platform-icons.js` (`platformIconMarkup(provider, initialsFrom)`); several ids share one glyph (`epic` / `epic_games`, `psn` / `playstation`). A provider missing from that map renders its initials instead of a broken image. The white-label account (`credentials`) keeps the full-colour publisher logo as an `<img>`, since a mask would flatten it.
+
+To add a provider: drop the SVG in `styles/assets/platforms/`, add a `.provider-icon__mask--{name}` rule, and map the id in `scripts/platform-icons.js`.
+
+**Available glyphs:** `android`, `apple`, `apple_game_center`, `discord`, `epic_games`, `google`, `google_play`, `luna`, `meta`, `nintendo_switch`, `oidc`, `psn`, `steam`, `twitch`, `white_label_login`, `xbox`
+
+**Key classes:** `.provider-icon__mask`, `.provider-icon__mask--{name}`, `.provider-icon__fallback`
+
+---
+
 ### Copy UID Button
 
 **Line:** ~380 | **Pages:** `profile.html` only
