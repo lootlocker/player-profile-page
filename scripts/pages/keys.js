@@ -14,24 +14,16 @@ import {
 } from "../utils.js";
 import {
   bindHeaderEvents,
-  getThemeMode,
   injectHeader,
   renderProfile,
   setHeaderPlayer,
-  setOnThemeChange,
   showHeaderLoadingState,
   syncTheme,
   resolveInitialTheme,
   signOut,
 } from "../header.js";
 import { subnavTemplate } from "../templates/nav.js";
-
-const PLATFORM_ICON_BY_MODE = {
-  steam: {
-    light: "../styles/assets/platforms/steam-lightmode.svg",
-    dark: "../styles/assets/platforms/steam-darkmode.svg",
-  },
-};
+import { platformIconMarkup } from "../platform-icons.js";
 
 const state = {
   sessionToken: getSessionToken(),
@@ -76,9 +68,6 @@ async function init() {
   }
 
   bindHeaderEvents("../login.html");
-  setOnThemeChange(() => {
-    renderKeyRows();
-  });
   els.keysTableBody?.addEventListener("click", handleKeysTableClick);
 
   showHeaderLoadingState();
@@ -147,7 +136,6 @@ function renderKeyRows() {
     return;
   }
 
-  const mode = getThemeMode();
   els.keysTableBody.innerHTML = state.keys
     .map((entry) => {
       const campaign = entry.campaign || {};
@@ -155,11 +143,7 @@ function renderKeyRows() {
       const campaignName = escapeHtml(campaign.name || platform || "Unknown");
       const keyValue = escapeHtml(entry.key || "");
 
-      const iconPath = PLATFORM_ICON_BY_MODE[platform]?.[mode] || null;
-      const fallback = escapeHtml(platform.slice(0, 2).toUpperCase());
-      const iconMarkup = iconPath
-        ? `<span class="platform-name__icon provider-icon provider-icon--asset"><img class="provider-icon__img" src="${iconPath}" alt="" /></span>`
-        : `<span class="platform-name__icon provider-icon"><span class="provider-icon__fallback">${fallback}</span></span>`;
+      const iconMarkup = platformIconMarkup(platform, platform);
 
       return `
       <div class="platform-row">

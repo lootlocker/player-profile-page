@@ -15,17 +15,16 @@ import {
 } from "../utils.js";
 import {
   bindHeaderEvents,
-  getThemeMode,
   injectHeader,
   renderProfile,
   setHeaderPlayer,
-  setOnThemeChange,
   showHeaderLoadingState,
   syncTheme,
   resolveInitialTheme,
   signOut,
 } from "../header.js";
 import { subnavTemplate } from "../templates/nav.js";
+import { platformIconMarkup } from "../platform-icons.js";
 
 const PUBLISHER_NAME = String(CONFIG.publisherName || "Publisher");
 const PLATFORM_LABELS = {
@@ -38,21 +37,6 @@ const PLATFORM_LABELS = {
   xbox: "Xbox",
   psn: "PlayStation",
   twitch: "Twitch",
-};
-
-const PLATFORM_ICON_BY_MODE = {
-  credentials: {
-    light: "../styles/assets/platforms/logo-icon.svg",
-    dark: "../styles/assets/platforms/logo-icon.svg",
-  },
-  steam: {
-    light: "../styles/assets/platforms/steam-lightmode.svg",
-    dark: "../styles/assets/platforms/steam-darkmode.svg",
-  },
-  discord: {
-    light: "../styles/assets/platforms/discord-lightmode.svg",
-    dark: "../styles/assets/platforms/discord-darkmode.svg",
-  },
 };
 
 const DEFAULT_PLATFORM_KEYS = [
@@ -129,9 +113,6 @@ function init() {
   }
 
   bindHeaderEvents("../login.html");
-  setOnThemeChange(() => {
-    renderPlatformRows(state.connectedAccounts);
-  });
   bindEvents();
   showHeaderLoadingState();
   hydratePage();
@@ -358,7 +339,6 @@ function renderPlatformRows(accounts) {
   );
   const providers = buildRenderableProviders(accounts);
 
-  const mode = getThemeMode();
   els.platformsTableBody.innerHTML = providers
     .map((provider) => {
       const platformId = provider.id;
@@ -366,11 +346,7 @@ function renderPlatformRows(accounts) {
       const label = getPlatformLabel(platformId, provider.name);
       const linked = linkedProviders.has(normalizedKey);
       const canUnlink = normalizedKey !== "credentials";
-      const iconPath = PLATFORM_ICON_BY_MODE[normalizedKey]?.[mode] || null;
-      const fallback = escapeHtml(label.slice(0, 2).toUpperCase());
-      const iconMarkup = iconPath
-        ? `<span class="platform-name__icon provider-icon provider-icon--asset"><img class="provider-icon__img" src="${iconPath}" alt="" /></span>`
-        : `<span class="platform-name__icon provider-icon"><span class="provider-icon__fallback">${fallback}</span></span>`;
+      const iconMarkup = platformIconMarkup(normalizedKey, label);
       return `
       <div class="platform-row">
         <div class="platform-cell">

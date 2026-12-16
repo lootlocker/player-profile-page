@@ -1778,3 +1778,96 @@ input:focus {
     width: 100%;
   }
 }
+
+/* ================================================================================================
+   PLATFORM ICONS
+   ================================================================================================ */
+
+/* Platform glyphs are masks painted with currentColor, like .ui-icon, so one
+   file per platform covers both themes instead of a light/dark pair. Sizing is
+   set here because .ui-icon is em-based and .provider-icon shrinks its own
+   font-size for the initials. The provider-id to glyph-name mapping lives in
+   scripts/platform-icons.js. */
+.provider-icon__mask {
+  font-size: 1rem;
+}
+
+.provider-icon__mask--android {
+  -webkit-mask-image: url("assets/platforms/android.svg");
+  mask-image: url("assets/platforms/android.svg");
+}
+
+.provider-icon__mask--apple {
+  -webkit-mask-image: url("assets/platforms/apple.svg");
+  mask-image: url("assets/platforms/apple.svg");
+}
+
+.provider-icon__mask--apple_game_center {
+  -webkit-mask-image: url("assets/platforms/apple_game_center.svg");
+  mask-image: url("assets/platforms/apple_game_center.svg");
+}
+
+.provider-icon__mask--discord {
+  -webkit-mask-image: url("assets/platforms/discord.svg");
+  mask-image: url("assets/platforms/discord.svg");
+}
+
+.provider-icon__mask--epic_games {
+  -webkit-mask-image: url("assets/platforms/epic_games.svg");
+  mask-image: url("assets/platforms/epic_games.svg");
+}
+
+.provider-icon__mask--google {
+  -webkit-mask-image: url("assets/platforms/google.svg");
+  mask-image: url("assets/platforms/google.svg");
+}
+
+.provider-icon__mask--google_play {
+  -webkit-mask-image: url("assets/platforms/google_play.svg");
+  mask-image: url("assets/platforms/google_play.svg");
+}
+
+.provider-icon__mask--luna {
+  -webkit-mask-image: url("assets/platforms/luna.svg");
+  mask-image: url("assets/platforms/luna.svg");
+}
+
+.provider-icon__mask--meta {
+  -webkit-mask-image: url("assets/platforms/meta.svg");
+  mask-image: url("assets/platforms/meta.svg");
+}
+
+.provider-icon__mask--nintendo_switch {
+  -webkit-mask-image: url("assets/platforms/nintendo_switch.svg");
+  mask-image: url("assets/platforms/nintendo_switch.svg");
+}
+
+.provider-icon__mask--oidc {
+  -webkit-mask-image: url("assets/platforms/oidc.svg");
+  mask-image: url("assets/platforms/oidc.svg");
+}
+
+.provider-icon__mask--psn {
+  -webkit-mask-image: url("assets/platforms/psn.svg");
+  mask-image: url("assets/platforms/psn.svg");
+}
+
+.provider-icon__mask--steam {
+  -webkit-mask-image: url("assets/platforms/steam.svg");
+  mask-image: url("assets/platforms/steam.svg");
+}
+
+.provider-icon__mask--twitch {
+  -webkit-mask-image: url("assets/platforms/twitch.svg");
+  mask-image: url("assets/platforms/twitch.svg");
+}
+
+.provider-icon__mask--white_label_login {
+  -webkit-mask-image: url("assets/platforms/white_label_login.svg");
+  mask-image: url("assets/platforms/white_label_login.svg");
+}
+
+.provider-icon__mask--xbox {
+  -webkit-mask-image: url("assets/platforms/xbox.svg");
+  mask-image: url("assets/platforms/xbox.svg");
+}
